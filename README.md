@@ -1,6 +1,6 @@
 # openstatuspage.dev
 
-Landing page for [OpenStatusPage](https://github.com/Raphael-Penning/openstatuspage), the self-hosted, open-source status page. Built with Next.js (App Router, static prerendering), works without JavaScript, in English and German.
+Landing page for [OpenStatusPage](https://github.com/Raphael-Penning/openstatuspage), the self-hosted, open-source status page. Built with Next.js (App Router, static prerendering), works without JavaScript, in English and German. Build for Enterprise Usage.
 
 ## Development
 
