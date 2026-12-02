@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { StaticImage } from "@/components/ui/static-image";
 import type { Locale } from "@/lib/i18n";
 import { pick } from "@/lib/i18n";
 import { screenshot, site } from "@/lib/site";
@@ -115,7 +115,7 @@ export function Hero({ lang }: { lang: Locale }) {
 
           <div className="mask-fade-b">
             <BrowserFrame url="status.example.com">
-              <Image
+              <StaticImage
                 src={shot.src}
                 width={shot.width}
                 height={shot.height}

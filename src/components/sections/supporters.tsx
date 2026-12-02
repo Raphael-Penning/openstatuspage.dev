@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { StaticImage } from "@/components/ui/static-image";
 import type { CSSProperties } from "react";
 import { pick, type Locale } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -134,7 +134,7 @@ function SupporterMark({
   if (supporter.logo) {
     return (
       <span className={cx("relative block w-full", size === "lg" ? "h-12 max-w-56" : "h-8 max-w-36")}>
-        <Image
+        <StaticImage
           src={supporter.logo}
           alt={t.logoAlt.replace("{name}", supporter.name)}
           fill
