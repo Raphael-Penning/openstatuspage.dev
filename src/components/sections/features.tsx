@@ -407,16 +407,23 @@ const pins = [
 
 const pinFill = { ok: "#22c55e", warn: "#eab308", maint: "#60a5fa" } as const;
 
+/* All land dots as one path (same circles, one DOM node instead of ~250). */
+const landDotPath = landRows
+  .flatMap((spans, y) =>
+    spans.flatMap(([a, b]) =>
+      Array.from({ length: b - a + 1 }, (_, k) => {
+        const cx = a + k + 0.5;
+        const cy = y + 0.5;
+        return `M${cx - 0.18} ${cy}a0.18 0.18 0 1 0 0.36 0a0.18 0.18 0 1 0 -0.36 0`;
+      }),
+    ),
+  )
+  .join("");
+
 function MapVisual() {
   return (
     <svg aria-hidden viewBox="0 0 32 12.5" className="h-auto w-full">
-      {landRows.flatMap((spans, y) =>
-        spans.flatMap(([a, b], s) =>
-          Array.from({ length: b - a + 1 }, (_, k) => (
-            <circle key={`${y}-${s}-${k}`} cx={a + k + 0.5} cy={y + 0.5} r={0.18} fill="#343846" />
-          )),
-        ),
-      )}
+      <path d={landDotPath} fill="#343846" />
       {pins.map((p) => (
         <g key={`${p.x}-${p.y}`}>
           <circle cx={p.x} cy={p.y} r={0.75} fill={pinFill[p.tone]} opacity={0.18} />
