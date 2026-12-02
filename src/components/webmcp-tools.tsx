@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import type { Locale } from "@/lib/i18n";
 
 type ToolText = { content: { type: "text"; text: string }[] };
 
@@ -26,15 +27,11 @@ const text = (t: string): ToolText => ({ content: [{ type: "text", text: t }] })
  * renders nothing and does nothing in browsers without `navigator.modelContext`.
  */
 export function WebMcpTools({
+  lang,
   sections,
-  overview,
-  install,
-  faq,
 }: {
+  lang: Locale;
   sections: { id: string; label: string }[];
-  overview: string;
-  install: string;
-  faq: { q: string; a: string }[];
 }) {
   useEffect(() => {
     const mc = (navigator as Navigator & { modelContext?: ModelContext }).modelContext;
@@ -47,7 +44,7 @@ export function WebMcpTools({
           "Returns a short description of OpenStatusPage (self-hosted, open-source status page) with links to docs, source code, license and live demo.",
         inputSchema: { type: "object", properties: {} },
         annotations: { readOnlyHint: true },
-        execute: () => text(overview),
+        execute: async () => text((await import("@/lib/webmcp-content")).webMcpOverview()),
       },
       {
         name: "get_install_instructions",
@@ -55,7 +52,7 @@ export function WebMcpTools({
           "Returns the shell commands to install OpenStatusPage with Docker Compose, plus the next steps after starting it.",
         inputSchema: { type: "object", properties: {} },
         annotations: { readOnlyHint: true },
-        execute: () => text(install),
+        execute: async () => text((await import("@/lib/webmcp-content")).webMcpInstall()),
       },
       {
         name: "search_faq",
@@ -71,7 +68,8 @@ export function WebMcpTools({
           },
         },
         annotations: { readOnlyHint: true },
-        execute: ({ query }) => {
+        execute: async ({ query }) => {
+          const faq = (await import("@/lib/webmcp-content")).webMcpFaq(lang);
           const q = typeof query === "string" ? query.toLowerCase().trim() : "";
           const hits = faq.filter(
             (f) => !q || f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q),
@@ -125,7 +123,7 @@ export function WebMcpTools({
         }
       }
     };
-  }, [sections, overview, install, faq]);
+  }, [sections, lang]);
 
   return null;
 }

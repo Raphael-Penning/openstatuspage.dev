@@ -16,9 +16,7 @@ import { Faq } from "@/components/sections/faq";
 import { FinalCta } from "@/components/sections/final-cta";
 import { Footer } from "@/components/sections/footer";
 import { WebMcpTools } from "@/components/webmcp-tools";
-import { installText, llmsTxt } from "@/lib/llms";
 import { copy as navCopy } from "@/i18n/sections/navbar";
-import { copy as faqCopy } from "@/i18n/sections/faq";
 
 const meta = {
   en: {
@@ -63,10 +61,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       </main>
       <Footer lang={lang} />
       <WebMcpTools
+        lang={lang}
         sections={navCopy[lang].links.map((l) => ({ id: l.href.slice(1), label: l.label }))}
-        overview={llmsTxt()}
-        install={installText()}
-        faq={faqCopy[lang].items.map(({ q, a }) => ({ q, a }))}
       />
     </>
   );
