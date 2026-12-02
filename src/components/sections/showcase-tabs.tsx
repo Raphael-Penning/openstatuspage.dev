@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { StaticImage } from "@/components/ui/static-image";
 import { BrowserFrame, cx } from "@/components/ui/primitives";
 import type { ShowcaseTabCopy } from "@/i18n/sections/showcase";
 
@@ -164,7 +164,7 @@ export function ShowcaseTabs({ items, labels }: { items: ShowcaseItem[]; labels:
               {(["dark", "light"] as const).map((theme) => {
                 const shot = item.images[theme];
                 return (
-                  <Image
+                  <StaticImage
                     key={theme}
                     data-shot={theme}
                     src={shot.src}
